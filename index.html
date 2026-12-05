@@ -144,6 +144,19 @@
         </div>
 
         <div id="p_hidden_skills" style="display:none;">
+            <div id="p_infinite_renewal_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_infinite_renewal_cd" value="10.1" data-base="10.1" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_infinite_renewal_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+                <div class="stat-row"><label>HP</label><input type="text" id="p_infinite_renewal_hp" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
+            <div id="p_firing_squad_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_firing_squad_cd" value="7.2" data-base="7.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_firing_squad_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
+            <div id="p_stomp_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_stomp_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_stomp_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
             <div id="p_falling_blades_block" class="skill-stats-area">
                 <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_falling_blades_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
                 <div class="stat-row"><label>Damage</label><input type="text" id="p_falling_blades_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
@@ -340,6 +353,19 @@
         </div>
 
         <div id="e_hidden_skills" style="display:none;">
+            <div id="e_infinite_renewal_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_infinite_renewal_cd" value="10.1" data-base="10.1" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_infinite_renewal_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+                <div class="stat-row"><label>HP</label><input type="text" id="e_infinite_renewal_hp" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
+            <div id="e_firing_squad_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_firing_squad_cd" value="7.2" data-base="7.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_firing_squad_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
+            <div id="e_stomp_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_stomp_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_stomp_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
             <div id="e_falling_blades_block" class="skill-stats-area">
                 <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_falling_blades_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
                 <div class="stat-row"><label>Damage</label><input type="text" id="e_falling_blades_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
@@ -429,6 +455,7 @@
             </div>
         </div>
     </div>
+
     <div class="card summary-card" style="grid-column: 1 / -1; margin: 0 auto 24px auto; width: 100%; max-width: 800px; box-sizing: border-box;">
         <div class="dashboard-header-wrapper" style="height: auto; margin-bottom: 12px;">
             <h3 class="dashboard-title" style="margin: 0;">PREVIEW</h3>
@@ -604,21 +631,20 @@
 
         <div class="card log-card">
             <div class="log-card-header">
-    <h3 class="dashboard-title" style="margin: 0; cursor: pointer; user-select: none; display: flex; align-items: center;" onclick="let tgt = document.getElementById('battle_log_legend'); let isHidden = tgt.style.display === 'none'; tgt.style.display = isHidden ? 'flex' : 'none'; this.querySelector('.t-icon').innerText = isHidden ? '[-]' : '[+]';">
-        DETAILED BATTLE LOG <span class="t-icon" style="color:#64748b; font-family: monospace; font-size: 0.85rem; margin-left: 8px;">[+]</span>
-    </h3>
-    <div class="log-dropdowns">
-        <select id="log_selector_log" class="skill-dropdown-seamless" onchange="_sL(this.value)">
-            <option value="0">Run simulation first</option>
-        </select>
-        <select id="log_filter" class="skill-dropdown-seamless" onchange="_fBL(this.value)">
-            <option value="both">Both Players</option>
-            <option value="p">Player 1 Only</option>
-            <option value="e">Player 2 Only</option>
-        </select>
-    </div>
-</div>
-    
+                <h3 class="dashboard-title" style="margin: 0; cursor: pointer; user-select: none; display: flex; align-items: center;" onclick="let tgt = document.getElementById('battle_log_legend'); let isHidden = tgt.style.display === 'none'; tgt.style.display = isHidden ? 'flex' : 'none'; this.querySelector('.t-icon').innerText = isHidden ? '[-]' : '[+]';">
+                    DETAILED BATTLE LOG <span class="t-icon" style="color:#64748b; font-family: monospace; font-size: 0.85rem; margin-left: 8px;">[+]</span>
+                </h3>
+                <div class="log-dropdowns">
+                    <select id="log_selector_log" class="skill-dropdown-seamless" onchange="_sL(this.value)">
+                        <option value="0">Run simulation first</option>
+                    </select>
+                    <select id="log_filter" class="skill-dropdown-seamless" onchange="_fBL(this.value)">
+                        <option value="both">Both Players</option>
+                        <option value="p">Player 1 Only</option>
+                        <option value="e">Player 2 Only</option>
+                    </select>
+                </div>
+            </div>
             
             <div id="battle_log_legend" class="log-legend" style="display: none;">
                 <span title="Normal Attack"><span class="lgd-icon">⚔️</span> Hit</span>
@@ -633,7 +659,7 @@
     </div>
 </div>
 
-<div id="view_manager" style="display:none; padding: 0 20px; max-width: 1250px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
+<div id="view_manager" style="display: none; padding: 0 20px; max-width: 1250px; margin: 0 auto; flex-direction: column; gap: 20px;">
     
     <div class="card full-width" style="margin-bottom: 0; padding: 16px 24px;">
         <div class="mgr-top-bar">
@@ -641,15 +667,15 @@
                 <span class="preset-label" style="margin:0;">Profile:</span>
                 <select id="mgr_profile_select" class="skill-dropdown-seamless" style="margin:0 !important; width: 250px !important;" onchange="_sMP(this.value)"></select>
                 <button class="btn-primary" onclick="_cNMP()">+ New</button>
-</div>
+            </div>
             <div class="mgr-top-right">
                 <button id="mgr_btn_save" class="btn-success" style="display: none;" onclick="_sMPR()">Save Changes</button>
                 <button id="mgr_btn_revert" class="btn-secondary" style="display:none;" onclick="_rMP()">Revert</button>
                 <div id="mgr_action_divider" class="divider" style="display:none;"></div>
                 <button class="btn-secondary flex-btn" onclick="_oOM()">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
-    Organize
-</button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+                    Organize
+                </button>
             </div>
         </div>
     </div>
@@ -916,7 +942,7 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
             
-            <a href="https://doraemon-forging.github.io/TechPlanner/" target="_blank" class="more-menu-btn">
+            <a href="https://doraemon-forging.github.io/TechPlanner/" target="_blank" rel="noopener noreferrer" class="more-menu-btn">
                 <div style="display: flex; align-items: center; gap: 12px;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M8 2v4"/>
@@ -1017,7 +1043,7 @@
         </div>
         
         <div class="modal-body" id="organize_list">
-            </div>
+        </div>
 
         <div class="modal-footer">
             <span id="org_sel_count" style="color: #94a3b8; font-size: 0.85rem;">0 Selected</span>
@@ -1038,10 +1064,6 @@
         <line x1="3" y1="12" x2="3.01" y2="12"></line>
         <line x1="3" y1="18" x2="3.01" y2="18"></line>
     </svg>
-</button>
-
-<button id="mobile_fab" class="fab-btn mobile-only-flex" onclick="_tJM()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
 </button>
 
 <div id="jump_menu_overlay" class="drawer-overlay" style="display: none;" onclick="_tJM()">
