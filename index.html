@@ -144,6 +144,18 @@
         </div>
 
         <div id="p_hidden_skills" style="display:none;">
+            <div id="p_giant_forge_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_giant_forge_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_giant_forge_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
+            <div id="p_death_laser_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_death_laser_cd" value="12.2" data-base="12.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_death_laser_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
+            <div id="p_eternal_leaves_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_eternal_leaves_cd" value="8.2" data-base="8.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="p_eternal_leaves_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
+            </div>
             <div id="p_infinite_renewal_block" class="skill-stats-area">
                 <div class="stat-row"><label>Cooldown</label><span><input type="text" id="p_infinite_renewal_cd" value="10.1" data-base="10.1" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
                 <div class="stat-row"><label>Damage</label><input type="text" id="p_infinite_renewal_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('p')"></div>
@@ -353,6 +365,18 @@
         </div>
 
         <div id="e_hidden_skills" style="display:none;">
+            <div id="e_giant_forge_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_giant_forge_cd" value="10.2" data-base="10.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_giant_forge_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
+            <div id="e_death_laser_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_death_laser_cd" value="12.2" data-base="12.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_death_laser_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
+            <div id="e_eternal_leaves_block" class="skill-stats-area">
+                <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_eternal_leaves_cd" value="8.2" data-base="8.2" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
+                <div class="stat-row"><label>Damage</label><input type="text" id="e_eternal_leaves_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
+            </div>
             <div id="e_infinite_renewal_block" class="skill-stats-area">
                 <div class="stat-row"><label>Cooldown</label><span><input type="text" id="e_infinite_renewal_cd" value="10.1" data-base="10.1" readonly tabindex="-1" class="stat-input-clean" style="width:40px !important; color:#94a3b8 !important; background: transparent !important; border: none !important; box-shadow: none !important;">s</span></div>
                 <div class="stat-row"><label>Damage</label><input type="text" id="e_infinite_renewal_dmg" value="" class="fmt-input stat-input-clean" oninput="_hI('e')"></div>
@@ -899,10 +923,7 @@
         <p style="margin-bottom: 16px;">Weapon skins affect the <a href="https://www.youtube.com/shorts/NmoS00p0bAk" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: none; font-weight: 500;">first hit timing</a> <i>(Shoutout to my former clan leader and the best We Are Warriors player in the world, <a href="https://www.youtube.com/@xprt_shadowkill" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: none; font-weight: 500;">xprtshadowkill</a>)</i> and double attack breakpoints. This means you can strategically decide whether to equip a skin to gain an advantage. For example, if you equip a Quantum Gun with 138% Attack Speed, it is better to use a skin like the Druid Sword. This way, instead of doing double attacks every 1.0s with the gun, you will do double attacks every 0.9s with the Druid Sword.</p>
         
         <p style="margin-bottom: 16px;">On the other hand, if you have 152% attack speed with a Quantum Gun, it's better to just use the Quantum Gun instead of the Druid Sword so that the double attack interval is 0.8s instead of 0.9s.</p>
-        
-        <h4 style="color: #e2e8f0; margin-top: 24px; margin-bottom: 8px;">Last Second Nuke</h4>
-        <p style="margin-bottom: 16px;">I decided to remove this section. After testing with a new account, LexAeterna said that the last second nuke is not a viable strategy anymore.</p>
-        
+                
         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0;">
 
         <h4 style="color: #f87171; margin-bottom: 8px;">Known Flaws With My Tool</h4>
