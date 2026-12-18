@@ -1,152 +1,188 @@
 /* ==========================================
-   mobile.css 
+   mobile.css — Table of Contents
+   ==========================================
+1. Global, Base & Hardware Acceleration
+2. Layout & Containers
+3. Navigation (Top Nav Hidden, Bottom Nav Shown)
+4. Modals & Overlays
+5. Inputs, Selects & Labels
+6. Components: Skills
+7. Components: Preset Bar
+8. Simulator: Controls & Battle Log
+9. Simulator: Results & Stats Tables
+10. Simulator: Profile Picker & Formula Modal
+11. Breakpoints: Attack Speed Table
+12. More Options Tab
+13. War Tab: Matchup Planner
+14. War Tab: Battle Plan Optimizer Modal
+15. Mobile FAB & Bottom Drawer Menu
+16. Firefox-Only Bottom Nav Bar Fix
    ========================================== */
 
 @media (max-width: 900px) {
-    
+
     /* --- 1. GLOBAL, BASE & HARDWARE ACCELERATION --- */
-    html, body {
-        height: 100vh !important;
-        height: 100dvh !important;
-        width: 100vw !important;
-        max-width: 100vw !important;
-        overflow: hidden !important; 
-        background-attachment: scroll !important; 
-        padding: 0 !important; 
+    html {
+        height: 100% !important;
+        width: 100% !important;
+        overflow: hidden !important;
         margin: 0 !important;
+        padding: 0 !important;
     }
-    
+
+    body {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        background-attachment: scroll !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
     * {
         -webkit-tap-highlight-color: transparent !important;
     }
 
-    .container, 
-    #view_manager { 
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
-        will-change: transform;
-    }
-
-    .card, 
-    .nuke-card {
-        -webkit-backface-visibility: hidden;
-        backface-visibility: hidden;
-        transform: translate3d(0, 0, 0);
-        -webkit-transform: translate3d(0, 0, 0);
-    }
-
     /* --- 2. LAYOUT & CONTAINERS --- */
-    .container, 
-    #view_manager { 
-        grid-template-columns: 1fr !important; 
-        height: calc(100dvh - 70px) !important;
-        overflow-y: auto !important; 
-        overflow-x: hidden !important; 
-        -webkit-overflow-scrolling: touch !important; 
-        padding: 20px 10px 30px 10px !important; 
-        width: 100vw !important;
-        max-width: 100vw !important;
-        box-sizing: border-box !important;
-        overscroll-behavior: none !important;
-    }
-
-    .grid-2-col { 
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important; 
-        gap: 12px 10px !important; 
+    .container {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        min-width: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-content: start !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-y: contain !important;
+        margin: 0 !important;
+        padding: 12px 6px calc(76px + env(safe-area-inset-bottom)) 6px !important;
         width: 100% !important;
+        max-width: 100% !important;
         box-sizing: border-box !important;
+        transform: none !important;
+        -webkit-transform: none !important;
+        will-change: auto !important;
     }
 
-    .card { 
-        width: 100% !important; 
+    .grid-2-col {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 12px 10px !important;
+        width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        box-sizing: border-box !important; 
-        padding: 14px 12px !important; 
-        margin-bottom: 16px !important;
-        flex-shrink: 0 !important; 
+        box-sizing: border-box !important;
+    }
+
+    .card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 14px 10px !important;
+        margin: 0 0 14px 0 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .sim-player-col {
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .sim-preset-card {
+        padding: 10px 12px !important;
+        margin-bottom: 0 !important;
     }
 
     /* --- 3. NAVIGATION (TOP NAV HIDDEN, BOTTOM NAV SHOWN) --- */
-    .top-nav { 
-        display: none !important; 
+    .top-nav {
+        display: none !important;
     }
 
     .mobile-nav {
-        display: flex !important; 
-        position: fixed !important; 
-        bottom: 0 !important; 
-        left: 0; 
-        width: 100%; 
-        height: 60px !important;
-        background: #0b1120 !important; 
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: calc(60px + env(safe-area-inset-bottom)) !important;
+        box-sizing: border-box !important;
+        background: #0b1120 !important;
         border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8) !important; 
-        z-index: 9999; 
-        justify-content: space-around; 
-        align-items: center; 
-        padding-bottom: env(safe-area-inset-bottom);
-        touch-action: none !important; 
-        overscroll-behavior: none !important; 
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8) !important;
+        z-index: 9999;
+        justify-content: space-around;
+        align-items: center;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+        touch-action: none !important;
+        overscroll-behavior: none !important;
     }
-    
-    .mobile-nav a { 
-        display: flex; 
-        flex-direction: column; 
-        align-items: center; 
-        justify-content: center; 
-        flex: 1; 
-        height: 100%; 
-        cursor: pointer; 
-        color: #94a3b8; 
-        text-decoration: none; 
-        transition: color 0.2s ease; 
+
+    .mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        height: 100%;
+        cursor: pointer;
+        color: #94a3b8;
+        text-decoration: none;
+        transition: color 0.2s ease;
         position: relative;
     }
-    
-    .mobile-nav a svg { 
-        width: 24px; 
-        height: 24px; 
-        stroke: currentColor; 
-        fill: none; 
-        margin-bottom: 4px; 
-        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+
+    .mobile-nav a svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        fill: none;
+        margin-bottom: 4px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
-    .mobile-nav a span { 
-        font-size: 0.7rem; 
-        font-weight: 500; 
-        line-height: 1; 
+
+    .mobile-nav a span {
+        font-size: 0.7rem;
+        font-weight: 500;
+        line-height: 1;
     }
-    
-    .mobile-nav a.active { 
-        color: #60a5fa; 
+
+    .mobile-nav a.active {
+        color: #60a5fa;
     }
-    
+
     .mobile-nav a.active svg {
         transform: scale(1.1);
         filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.5));
     }
-    
+
     .mobile-nav a::before {
-        content: ''; 
-        position: absolute; 
-        top: 50%; 
-        left: 50%; 
-        width: 0; 
-        height: 0; 
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
         border-radius: 50%;
-        transform: translate(-50%, -50%); 
+        transform: translate(-50%, -50%);
         background: radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, rgba(96, 165, 250, 0) 70%);
-        opacity: 0; 
+        opacity: 0;
         z-index: 0;
     }
-    
-    .mobile-nav a.active::before { 
-        animation: radial-burst 0.6s ease-out forwards; 
+
+    .mobile-nav a.active::before {
+        animation: radial-burst 0.6s ease-out forwards;
     }
-    
+
     @keyframes radial-burst {
         0% { width: 0; height: 0; opacity: 1; }
         100% { width: 120px; height: 120px; opacity: 0; }
@@ -154,416 +190,779 @@
 
     /* --- 4. MODALS & OVERLAYS --- */
     .modal-overlay {
-        align-items: flex-start !important; 
+        align-items: flex-start !important;
         padding-top: 30px !important;
     }
-    
+
     .modal-content {
-        max-width: 92vw !important; 
+        max-width: 92vw !important;
         width: 92vw !important;
         border-radius: 16px !important;
         margin: 0 auto !important;
-        min-height: 60dvh !important; 
-        max-height: 85dvh !important; 
+        min-height: 60dvh !important;
+        max-height: 85dvh !important;
         display: flex !important;
         flex-direction: column !important;
     }
-    
+
     .modal-body {
         padding: 12px 16px !important;
-        flex-grow: 1 !important; 
-        min-height: 0 !important; 
-        max-height: none !important; 
+        flex-grow: 1 !important;
+        min-height: 0 !important;
+        max-height: none !important;
         overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+    }
+
+    .modal-footer {
+        padding: 12px 14px !important;
+        gap: 8px !important;
+    }
+
+    .modal-footer button {
+        padding: 6px 12px !important;
+        font-size: 0.78rem !important;
+    }
+
+    #war_edit_profile_modal .war-edit-modal-header {
+        padding: 14px 16px !important;
+        gap: 8px !important;
+    }
+
+    #war_edit_profile_modal .war-edit-header-right {
+        gap: 8px !important;
+    }
+
+    #war_edit_profile_modal .war-edit-modal-title {
+        font-size: 1rem !important;
     }
 
     /* --- 5. INPUTS, SELECTS & LABELS --- */
-    .input-wrapper, 
-    .inline-stat { 
-        min-width: 0 !important; 
-    }
-    
+    .input-wrapper,
     .inline-stat {
-        display: flex !important; 
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .inline-stat {
+        display: flex !important;
         flex-direction: row !important;
-        justify-content: space-between !important; 
+        justify-content: space-between !important;
         align-items: center !important;
     }
-    
-    label { 
-        font-size: 0.7rem !important; 
-        margin-bottom: 4px !important; 
+
+    .inline-stat label {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        overflow-wrap: break-word !important;
+        margin-bottom: 0 !important;
     }
-    
-    .pvp-mult-label { 
-        font-size: 0.6rem !important; 
+
+    .inline-stat .short-input {
+        flex: 0 0 50px !important;
     }
-    
-    .short-input { 
-        width: 50px !important; 
-        min-width: 50px !important; 
-        padding: 6px !important; 
-        font-size: 0.8rem !important; 
-        text-align: center !important; 
+
+    input:not(.short-input):not(.tiny-input):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    label {
+        font-size: 0.7rem !important;
+        margin-bottom: 4px !important;
+    }
+
+    .pvp-mult-label {
+        font-size: 0.6rem !important;
+    }
+
+    .short-input {
+        width: 50px !important;
+        min-width: 50px !important;
+        padding: 6px !important;
+        font-size: 0.8rem !important;
+        text-align: center !important;
         margin-left: 4px !important;
     }
-    
-    input:not(.tiny-input), 
-    select, 
+
+    input:not(.tiny-input),
+    select,
     textarea {
         padding: 8px 10px !important;
         font-size: 0.8rem !important;
         box-sizing: border-box !important;
     }
-    
-    select { 
-        color-scheme: dark !important; 
-    }
-    
-    select, 
-    .skill-dropdown-seamless { 
-        padding-right: 40px !important; 
-    }
-    
-    .preset-bar select { 
-        padding-right: 28px !important; 
+
+    select {
+        color-scheme: dark !important;
+        padding-right: 40px !important;
     }
 
     /* --- 6. COMPONENTS: SKILLS --- */
-    .skill-slot-card { 
-        padding: 14px 12px !important; 
+    .skill-slot-card {
+        padding: 14px 12px !important;
     }
-    
+
     .skill-dropdown-seamless {
-        width: 55% !important; 
-        max-width: 140px !important; 
+        width: 55% !important;
+        max-width: 140px !important;
         padding: 6px 8px !important;
-        font-size: 0.8rem !important; 
+        font-size: 0.8rem !important;
         margin-bottom: 12px !important;
     }
-    
+
     .skill-stats-area .stat-row:first-child,
     .skill-stats-area > div > .stat-row:first-child {
-        top: 19px !important; 
+        top: 19px !important;
         right: 12px !important;
     }
-    
-    .skill-stats-area { 
-        margin-left: 9px !important; 
+
+    .skill-stats-area {
+        margin-left: 9px !important;
     }
-    
-    .skill-stats-area, 
-    .skill-stats-area > div { 
-        gap: 10px !important; 
+
+    .skill-stats-area,
+    .skill-stats-area > div {
+        gap: 10px !important;
     }
-    
-    .stat-input-clean { 
-        width: 70px !important; 
-        padding: 6px !important; 
-        font-size: 0.8rem !important; 
+
+    .stat-input-clean {
+        width: 70px !important;
+        padding: 6px !important;
+        font-size: 0.8rem !important;
     }
 
     /* --- 7. COMPONENTS: PRESET BAR --- */
-    .preset-bar { 
-        gap: 4px !important; 
-        padding: 6px !important; 
-        width: 100% !important; 
+    .preset-bar {
+        gap: 4px !important;
+        padding: 6px !important;
+        width: 100% !important;
         min-width: 0 !important;
-        box-sizing: border-box !important; 
+        box-sizing: border-box !important;
     }
-    
-    .preset-label { 
-        font-size: 0.7rem !important; 
-        margin-right: 4px !important; 
+
+    .preset-label {
+        font-size: 0.7rem !important;
+        margin-right: 4px !important;
     }
-    
-    .icon-btn { 
-        padding: 4px !important; 
+
+    .icon-btn {
+        padding: 4px !important;
     }
-    
-    .preset-bar select { 
-        padding-right: 28px !important; 
-        width: 0 !important; 
-        min-width: 0 !important; 
-        flex: 1 1 0% !important; 
+
+    .preset-bar select {
+        padding-right: 28px !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        flex: 1 1 0% !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
     }
 
-    /* --- 8. VIEWS: SIMULATOR (Controls & Battle Log) --- */
+    /* --- 8. SIMULATOR: CONTROLS & BATTLE LOG --- */
     .controls {
-        display: flex !important; 
-        flex-direction: row !important; 
-        flex-wrap: wrap !important;     
-        align-items: center !important; 
-        justify-content: center !important; 
-        gap: 12px !important; 
-        padding: 10px 0 !important; 
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        padding: 10px 0 !important;
         margin-bottom: 16px !important;
     }
-    
-    .controls label { 
-        display: inline-block !important; 
-        margin: 0 !important; 
-        font-size: 0.85rem !important; 
+
+    .controls label {
+        display: inline-block !important;
+        margin: 0 !important;
+        font-size: 0.85rem !important;
     }
-    
-    .controls input { 
-        margin: 0 !important; 
+
+    .controls input {
+        margin: 0 !important;
     }
-    
-    .btn-simulate { 
-        width: 100% !important; 
-        padding: 14px 0 !important; 
-        font-size: 15px !important; 
+
+    .btn-simulate {
+        width: 100% !important;
+        padding: 14px 0 !important;
+        font-size: 15px !important;
     }
 
     .log-box {
-        padding: 12px !important; 
+        padding: 10px 8px !important;
         height: 350px !important;
-        white-space: nowrap !important; 
-        overflow-x: hidden !important;  
+        white-space: nowrap !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent !important;
     }
-    
+
+    .log-box::-webkit-scrollbar {
+        width: 4px !important;
+    }
+
+    .log-box::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.35) !important;
+        border-radius: 4px !important;
+    }
+
+    .log-box::-webkit-scrollbar-track {
+        background: transparent !important;
+    }
+
     .log-box .log-line {
-        white-space: nowrap !important; 
+        white-space: nowrap !important;
         overflow: hidden !important;
-        text-overflow: ellipsis !important; 
-        font-size: clamp(8px, 2.9vw, 12.5px) !important; 
+        text-overflow: ellipsis !important;
+        font-size: clamp(7.5px, 2.9vw, 12.5px) !important;
         line-height: 1.6 !important;
     }
-    
+
     .log-dropdowns {
-        display: grid !important; 
+        display: grid !important;
         grid-template-columns: 1fr 1fr !important;
-        gap: 10px !important; 
-        width: 100% !important; 
+        gap: 10px !important;
+        width: 100% !important;
         margin-top: 4px !important;
     }
-    
+
     .log-dropdowns select {
-        width: 100% !important; 
-        max-width: none !important; 
-        padding-right: 28px !important; 
+        width: 100% !important;
+        max-width: none !important;
+        padding-right: 28px !important;
     }
 
-    /* --- 9. VIEWS: RESULTS & STATS TABLES --- */
-    .stats-comparison-row { 
-        display: flex !important; 
-        flex-direction: column !important; 
+    /* --- 9. SIMULATOR: RESULTS & STATS TABLES --- */
+    .stats-comparison-row {
+        display: flex !important;
+        flex-direction: column !important;
         gap: 16px !important;
-        width: 100% !important; 
+        width: 100% !important;
         box-sizing: border-box !important;
     }
-    
-    #view_sim .stats-row { 
-        grid-template-columns: 1fr 85px 85px !important; 
-        padding: 8px 10px !important; 
-        gap: 4px !important; 
-    }
-    
-    #view_manager .stats-row { 
-        grid-template-columns: 1fr auto !important; 
-        padding: 8px 10px !important; 
-        gap: 4px !important; 
-    }
-    
-    #view_manager .stats-row.compare-active { 
-        grid-template-columns: 1fr 75px 75px !important; 
-    }
-    
-    #view_manager .stats-row.compare-active span:nth-child(2),
-    #view_manager .stats-row.compare-active span:nth-child(3) { 
-        font-size: 0.8rem !important; 
+
+    #view_sim .stats-row {
+        grid-template-columns: 1fr 85px 85px !important;
+        padding: 8px 10px !important;
+        gap: 4px !important;
     }
 
-    .stats-row span { 
-        white-space: normal !important; 
-        word-break: break-word !important; 
-        line-height: 1.3 !important; 
+    .stats-row span {
+        white-space: normal !important;
+        word-break: break-word !important;
+        line-height: 1.3 !important;
         font-size: 0.75rem !important;
     }
-    
-    .stats-row span:nth-child(2), 
-    .stats-row span:nth-child(3) { 
-        padding-right: 0 !important; 
-        text-align: right !important; 
+
+    .stats-row span:nth-child(2),
+    .stats-row span:nth-child(3) {
+        padding-right: 0 !important;
+        text-align: right !important;
         display: block !important;
     }
-    
-    #view_manager .stats-row[data-target="mgr_formula_details"] { 
-        display: flex !important; 
-        align-items: center !important; 
-        white-space: nowrap !important; 
+
+    /* --- 10. SIMULATOR: PROFILE PICKER & FORMULA MODAL --- */
+    .sim-picker-toolbar {
+        flex-wrap: wrap !important;
+        padding: 10px 16px 4px 16px !important;
     }
 
-    /* --- 10. VIEWS: PROFILE MANAGER --- */
-    .mgr-top-bar { 
-        display: flex !important; 
-        flex-direction: column !important; 
-        gap: 16px !important; 
-        width: 100% !important; 
+    .sim-picker-toolbar input {
+        flex: 1 1 100% !important;
     }
-    
-    .mgr-top-left { 
-        display: grid !important; 
-        grid-template-columns: minmax(0, 1fr) auto !important; 
-        align-items: center !important; 
-        gap: 12px !important; 
+
+    .sim-picker-toolbar .war-sort-select {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
         width: 100% !important;
+        padding-right: 34px !important;
     }
-    
-    .mgr-top-left .preset-label { 
-        display: none !important; 
+
+    .formula-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
     }
-    
-    .mgr-top-left .skill-dropdown-seamless {
-        width: 100% !important; 
-        min-width: 0 !important; 
-        max-width: 100% !important; 
-        margin: 0 !important; 
+
+    /* --- 11. BREAKPOINTS: ATTACK SPEED TABLE --- */
+    .as-controls label {
+        font-size: 0.85rem !important;
+    }
+
+    .as-controls select {
+        font-size: 0.85rem !important;
+        padding: 8px 10px !important;
+    }
+
+    .as-table th,
+    .as-table td {
+        font-size: 0.85rem !important;
+        padding: 10px 12px !important;
+    }
+
+    /* --- 12. MORE OPTIONS TAB --- */
+    .more-menu-btn {
+        margin-bottom: 12px !important;
+    }
+
+    .more-menu-group .more-menu-btn:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* --- 13. WAR TAB: MATCHUP PLANNER --- */
+    .war-header-bar {
+        padding: 0 2px 6px 2px !important;
+    }
+
+    #view_war .war-toolbar-top-row,
+    #view_war .war-toolbar-actions {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+    }
+
+    #view_war .war-toolbar-actions button {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        padding: 7px 8px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+    }
+
+    #view_war .war-tech-toggle-btn {
+        gap: 4px !important;
+    }
+
+    #view_war .war-tech-toggle-btn svg {
+        width: 13px !important;
+        height: 13px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #view_war .war-toolbar-sub-row {
+        width: 100% !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+
+    #view_war .war-toolbar-sub-row .war-sort-select {
+        flex: 0 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 55% !important;
+        padding: 6px 26px 6px 8px !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
         text-overflow: ellipsis !important;
     }
-    
-    .mgr-top-left button { 
-        white-space: nowrap !important; 
-        margin: 0 !important; 
+
+    #view_war .war-toolbar-sub-row .war-edit-hint {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        font-size: 0.7rem !important;
+        text-align: right !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }
-    
-    .mgr-top-right { 
-        display: flex !important; 
-        flex-wrap: wrap !important; 
-        justify-content: center !important; 
-        gap: 10px !important; 
+
+    #view_war .war-member-row {
+        gap: 6px !important;
+        padding: 9px 10px !important;
+    }
+
+    #view_war .war-rank {
+        width: 22px !important;
+        font-size: 0.72rem !important;
+    }
+
+    #view_war .war-member-name {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        font-size: 0.86rem !important;
+    }
+
+    #view_war .war-member-power {
+        font-size: 0.78rem !important;
+        gap: 3px !important;
+    }
+
+    #view_war .war-member-power svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    #view_war .war-wr-badge {
+        min-width: 44px !important;
+        padding: 2px 7px !important;
+        font-size: 0.76rem !important;
+    }
+
+    #view_war .war-sim-jump-btn {
+        padding: 2px !important;
+    }
+
+    #view_war .war-sim-jump-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    /* Members / Add Existing Modal Footer on Mobile */
+    #war_select_modal .modal-footer {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    /* Members modal rank badges & inline Rank picker on mobile */
+    #war_select_modal .war-member-rank-badge {
+        padding: 2px 6px !important;
+        font-size: 0.64rem !important;
+    }
+
+    #war_select_modal .war-member-power {
+        font-size: 0.78rem !important;
+        gap: 3px !important;
+    }
+
+    #war_select_modal .war-rank-picker {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+    }
+
+    #war_select_modal .war-rank-picker-header {
+        flex-wrap: wrap !important;
+        gap: 2px 8px !important;
+    }
+
+    #war_select_modal .war-rank-picker-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    #war_select_modal .war-rank-option-btn {
+        padding: 6px 2px !important;
+        border-radius: 8px !important;
+    }
+
+    #war_select_modal .war-rank-option-name {
+        font-size: 0.7rem !important;
+        white-space: nowrap !important;
+    }
+
+    #war_select_modal .war-rank-option-count {
+        font-size: 0.64rem !important;
+    }
+
+    #war_select_modal #war_modal_counter {
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 0.75rem !important;
+    }
+
+    #war_select_modal .modal-footer > div {
+        width: 100% !important;
+        display: flex !important;
+        gap: 6px !important;
+    }
+
+    #war_select_modal .modal-footer button {
+        flex: 1 1 auto !important;
+        padding: 7px 8px !important;
+        font-size: 0.74rem !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+    }
+
+    /* Choose a Clan modal: hide member count so clan names have room */
+    #war_clan_picker_modal .war-count-pill {
+        display: none !important;
+    }
+
+    #war_clan_picker_modal .war-member-power {
+        font-size: 0.78rem !important;
+        gap: 3px !important;
+    }
+
+    #war_clan_picker_modal .war-member-power svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    /* --- 14. WAR TAB: BATTLE PLAN OPTIMIZER MODAL --- */
+    #war_battle_plan_modal {
+        padding-top: 20px !important;
+    }
+
+    #war_battle_plan_modal .bp-modal-content {
+        width: 95vw !important;
+        max-width: 95vw !important;
+        max-height: 86dvh !important;
+        overflow: hidden !important;
+    }
+
+    #war_battle_plan_modal .modal-header {
+        align-items: flex-start !important;
+    }
+
+    #war_battle_plan_modal .modal-header,
+    #war_battle_plan_modal .bp-controls-bar,
+    #war_battle_plan_modal .bp-progress-wrap,
+    #war_battle_plan_modal .modal-footer {
+        flex-shrink: 0 !important;
+    }
+
+    #war_battle_plan_modal .bp-controls-bar {
+        border-radius: 10px !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        margin-bottom: 10px !important;
+        padding: 10px 12px !important;
+    }
+
+    #war_battle_plan_modal .bp-controls-group:first-child {
+        display: grid !important;
+        grid-template-columns: max-content 92px !important;
+        align-items: center !important;
+        gap: 10px 14px !important;
         width: 100% !important;
     }
-    
-    #mgr_action_divider { 
-        display: none !important; 
+
+    #war_battle_plan_modal .bp-field {
+        display: contents !important;
     }
 
-    .mgr-top-right button:not([id]) {
-        width: 100% !important; 
-        max-width: 200px !important; 
-        order: 3 !important; 
-        padding: 10px 12px !important; 
+    #war_battle_plan_modal .bp-field label {
         margin: 0 !important;
-    }
-    
-    #mgr_btn_save, 
-    #mgr_btn_revert {
-        flex: 1 1 45% !important; 
-        max-width: none !important; 
-        padding: 10px 8px !important; 
-        margin: 4px 0 0 0 !important; 
         white-space: nowrap !important;
-        font-size: 0.85rem !important; 
+        font-size: 0.8rem !important;
     }
 
-    #mgr_btn_save { 
-        order: 1 !important; 
-    }
-    
-    #mgr_btn_revert { 
-        order: 2 !important; 
-    }
-    
-    #manager_inspector { 
-        grid-template-columns: 1fr !important; 
-        gap: 16px !important; 
-    }
-
-    #view_manager #mgr_formula_details { 
-        font-size: 0.7rem !important; 
-        padding: 10px !important; 
-    }
-    
-    #view_manager #mgr_formula_details div { 
-        font-size: 0.7rem !important; 
-        line-height: 1.4 !important; 
+    #war_battle_plan_modal #bp_min_wr,
+    #war_battle_plan_modal #bp_reset_wave,
+    #war_battle_plan_modal #bp_day6_bonus {
+        width: 92px !important;
+        min-width: 92px !important;
+        max-width: 92px !important;
+        height: 36px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
     }
 
-    /* --- 11. VIEWS: ASPD TABLES --- */
-    .as-controls label { 
-        font-size: 0.85rem !important; 
-    }
-    
-    .as-controls select { 
-        font-size: 0.85rem !important; 
-        padding: 8px 10px !important; 
-    }
-    
-    .as-table th, 
-    .as-table td { 
-        font-size: 0.85rem !important; 
-        padding: 10px 12px !important; 
+    #war_battle_plan_modal #bp_reset_wave {
+        padding: 8px 26px !important;
+        text-align-last: center !important;
     }
 
-    /* --- 12. VIEWS: NUKE CHEAT SHEETS --- */
-    #nuke_cheat_sheets { 
-        grid-template-columns: 1fr !important; 
-        gap: 12px !important; 
-    }
-    
-    .nuke-card { 
-        padding: 12px 14px !important; 
-    }
-    
-    .nuke-card-title { 
-        font-size: 0.95rem !important; 
-        margin-bottom: 8px !important; 
-        padding-bottom: 6px !important; 
-    }
-    
-    .nuke-row { 
-        padding: 4px 0 !important; 
-    }
-    
-    .nuke-pct { 
-        font-size: 0.8rem !important; 
-    }
-    
-    .nuke-hits { 
-        font-size: 0.75rem !important; 
-    }
-    
-    .nuke-warning { 
-        font-size: 0.7rem !important; 
-        margin-top: 8px !important; 
-    }
-    
-    #sheet_stampede_matchup { 
-        font-size: 0.8rem !important; 
-        padding: 6px !important; 
-        margin-bottom: 8px !important; 
+    #war_battle_plan_modal .bp-modal-body {
+        display: block !important;
+        flex: 1 1 auto !important;
+        overflow-x: hidden !important;
+        padding: 12px 14px !important;
     }
 
-    /* --- 13. VIEWS: MORE MENU --- */
-    .more-menu-btn { 
-        margin-bottom: 12px !important; 
-    }
-    
-    .more-menu-group .more-menu-btn:last-child { 
-        margin-bottom: 0 !important; 
+    #war_battle_plan_modal .bp-summary-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        padding: 0 0 12px 0 !important;
     }
 
-    /* --- 14. MOBILE FAB & BOTTOM DRAWER MENU --- */
-    .mobile-only-flex { 
-        display: flex; 
+    #war_battle_plan_modal .bp-table-wrap {
+        overflow: visible !important;
+        flex: none !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 0 !important;
+    }
+
+    #war_battle_plan_modal table {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    #war_battle_plan_modal thead {
+        display: none !important;
+    }
+
+    #war_battle_plan_modal tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    #war_battle_plan_modal tbody tr {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        border-radius: 12px !important;
+        background: rgba(15, 23, 42, 0.72) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    #war_battle_plan_modal tbody td {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        box-sizing: border-box !important;
+    }
+
+    #war_battle_plan_modal tbody td::before {
+        display: none !important;
+    }
+
+    /* Hide separate Win % & Pts column (shown inline per hit on mobile) */
+    #war_battle_plan_modal tbody td[data-label="Win % & Pts"] {
+        display: none !important;
+    }
+
+    /* Row 1: Attacker Header */
+    #war_battle_plan_modal tbody td[data-label="Attacker"] {
+        padding-bottom: 7px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+
+    #war_battle_plan_modal .bp-attacker-cell {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    #war_battle_plan_modal .bp-name-stack {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: baseline !important;
+        justify-content: space-between !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 8px !important;
+    }
+
+    #war_battle_plan_modal .bp-attacker-cell .bp-player-power {
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+        font-size: 0.72rem !important;
+    }
+
+    /* Row 2: Hit Row ([1st] Enemy Name  [100%] [+60 pts]) */
+    #war_battle_plan_modal tbody td[data-label="Primary Target"] .bp-target-cell {
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        width: 100% !important;
+        min-height: 24px !important;
+    }
+
+    #war_battle_plan_modal tbody td[data-label="Primary Target"] .bp-rank-tag.enemy {
+        display: none !important;
+    }
+
+    #war_battle_plan_modal tbody td[data-label="Primary Target"] .bp-flex-range {
+        flex-shrink: 0 !important;
+    }
+
+    #war_battle_plan_modal tbody td[data-label="Primary Target"] .bp-player-name {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        color: #fb923c !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    #war_battle_plan_modal .bp-mobile-hit-meta {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+        margin-left: auto !important;
+    }
+
+    #war_battle_plan_modal .bp-mobile-hit-meta .war-wr-badge {
+        min-width: 46px !important;
+        padding: 2px 7px !important;
+        font-size: 0.72rem !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+    }
+
+    #war_battle_plan_modal .bp-mobile-hit-meta .bp-pts-pill {
+        padding: 2px 7px !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+    }
+
+    #war_battle_plan_modal tr.bp-row-cleanup td[data-label="Primary Target"] > div {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    /* Row 3: Other Targets */
+    #war_battle_plan_modal tbody td[data-label="Other Targets"] {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+    }
+
+    #war_battle_plan_modal tbody td[data-label="Other Targets"]::before {
+        content: "Other:";
+        display: inline-block !important;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #64748b;
+        flex-shrink: 0;
+        padding-top: 3px;
+    }
+
+    #war_battle_plan_modal .bp-flex-wrap {
+        max-width: none !important;
+        justify-content: flex-end !important;
+    }
+
+    #war_battle_plan_modal tbody td[data-label="Other Targets"] .bp-flex-wrap {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        justify-content: flex-start !important;
+    }
+
+    /* --- 15. MOBILE FAB & BOTTOM DRAWER MENU --- */
+    .mobile-only-flex {
+        display: flex;
     }
 
     .fab-btn {
         position: fixed !important;
         bottom: calc(80px + env(safe-area-inset-bottom)) !important;
         right: 20px !important;
-        width: 56px !important; 
+        width: 56px !important;
         height: 56px !important;
         border-radius: 50% !important;
         background: #050914 !important;
         border: 2px solid #3b82f6 !important;
         color: #60a5fa !important;
         box-shadow: 0 0 12px rgba(59, 130, 246, 0.3), inset 0 0 10px rgba(59, 130, 246, 0.2) !important;
-        display: none; 
+        display: none;
         align-items: center;
         justify-content: center;
         z-index: 9998 !important;
@@ -571,32 +970,34 @@
         transition: all 0.15s ease-out !important;
     }
 
-    .fab-btn svg { 
-        width: 24px; 
-        height: 24px; 
+    .fab-btn svg {
+        width: 24px;
+        height: 24px;
         stroke-width: 2.5;
     }
 
-    .fab-btn:active { 
-        transform: scale(0.92) !important; 
+    .fab-btn:active {
+        transform: scale(0.92) !important;
         background: rgba(59, 130, 246, 0.15) !important;
         border-color: #93c5fd !important;
         color: #ffffff !important;
-        box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), inset 0 0 15px rgba(59, 130, 246, 0.4) !important; 
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), inset 0 0 15px rgba(59, 130, 246, 0.4) !important;
     }
 
     .drawer-overlay {
         position: fixed;
-        top: 0; 
+        top: 0;
+        right: 0;
+        bottom: 0;
         left: 0;
-        width: 100vw; 
-        height: 100vh;
+        width: 100%;
+        height: 100%;
         background: rgba(5, 9, 20, 0.6) !important;
         backdrop-filter: blur(4px);
         -webkit-backdrop-filter: blur(4px);
         z-index: 10000;
         display: flex;
-        align-items: flex-end !important;  
+        align-items: flex-end !important;
         justify-content: center;
     }
 
@@ -717,7 +1118,7 @@
         box-shadow: inset 0 4px 12px rgba(59, 130, 246, 0.2), 0 4px 12px rgba(0, 0, 0, 0.5);
         transition: background 0.15s ease, transform 0.1s ease;
     }
-    
+
     .drawer-simulate-btn:active {
         background: rgba(37, 99, 235, 0.3);
         transform: scale(0.98);
@@ -730,15 +1131,19 @@
 }
 
 /* =========================================
-   FIREFOX-ONLY BOTTOM NAV BAR FIX
+16. FIREFOX-ONLY BOTTOM NAV BAR FIX
    ========================================= */
 @-moz-document url-prefix() {
     @media (max-width: 900px) {
+        .container {
+            scrollbar-width: none !important;
+        }
+
         .mobile-nav {
-            padding-bottom: 0 !important; 
-            height: 60px !important;      
-            bottom: 0 !important; 
+            padding-bottom: 0 !important;
+            height: 60px !important;
+            bottom: 0 !important;
             box-sizing: border-box !important;
+        }
     }
-}
 }
