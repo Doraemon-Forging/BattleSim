@@ -139,7 +139,6 @@ const _simProfilePicker = createManagedPickerModal({
     footerId: 'sim_profile_modal_footer',
     countId: 'sim_sel_count',
     selectBtnId: 'sim_btn_select',
-    selectAllBtnId: 'sim_btn_select_all',
     defaultTarget: 'p',
     defaultSort: 'custom',
     getTitleHtml: (prefix) => {
@@ -337,7 +336,6 @@ const _simProfilePicker = createManagedPickerModal({
 const openSimulatorProfilePicker = (prefix) => _simProfilePicker.open(prefix);
 const closeSimulatorProfilePicker = () => _simProfilePicker.close();
 const selectCheckedSimProfile = () => _simProfilePicker.selectSingle();
-const toggleSelectAllSimProfiles = () => _simProfilePicker.toggleSelectAll();
 const deleteSelectedSimProfiles = () => _simProfilePicker.deleteSelected();
 const renderSimulatorProfilePickerList = () => _simProfilePicker.render();
 

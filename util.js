@@ -923,39 +923,31 @@ function createManagedPickerModal(cfg) {
     const selectedSet = new Set();
     const rangeTracker = createCheckboxRangeTracker();
     let target = cfg.defaultTarget || null;
-    let visibleNames = [];
 
     const getEl = (id) => (id ? document.getElementById(id) : null);
     const getCheckboxes = () => Array.from(document.querySelectorAll(`#${cfg.listId} .sim-select-checkbox`));
 
-    function updateFooter(names = visibleNames) {
-        visibleNames = names;
-        const footer = getEl(cfg.footerId);
-        const countEl = getEl(cfg.countId);
-        const selBtn = getEl(cfg.selectBtnId);
-        const selAllBtn = getEl(cfg.selectAllBtnId);
-        if (!footer || !countEl) return;
+    function updateFooter() {
+    const footer = getEl(cfg.footerId);
+    const countEl = getEl(cfg.countId);
+    const selBtn = getEl(cfg.selectBtnId);
+    if (!footer || !countEl) return;
 
-        const count = selectedSet.size;
-        if (count === 0) {
-            footer.style.display = "none";
-            if (selBtn) selBtn.style.display = "none";
-            return;
-        }
-
-        footer.style.display = "flex";
-        countEl.textContent = `${count} Selected`;
-
-        if (selBtn) {
-            selBtn.style.display = count === 1 ? "inline-flex" : "none";
-            if (cfg.getSelectBtnClass) selBtn.className = cfg.getSelectBtnClass(target);
-        }
-
-        if (selAllBtn) {
-            const allVisible = visibleNames.length > 0 && visibleNames.every((n) => selectedSet.has(n));
-            selAllBtn.textContent = allVisible ? "Unselect All" : "Select All";
-        }
+    const count = selectedSet.size;
+    if (count === 0) {
+        footer.style.display = "none";
+        if (selBtn) selBtn.style.display = "none";
+        return;
     }
+
+    footer.style.display = "flex";
+    countEl.textContent = `${count} Selected`;
+
+    if (selBtn) {
+        selBtn.style.display = count === 1 ? "inline-flex" : "none";
+        if (cfg.getSelectBtnClass) selBtn.className = cfg.getSelectBtnClass(target);
+    }
+}
 
     function render() {
         const listEl = getEl(cfg.listId);
@@ -975,7 +967,7 @@ function createManagedPickerModal(cfg) {
             updateFooter
         });
 
-        if (Array.isArray(nextVisible)) updateFooter(nextVisible);
+        if (Array.isArray(nextVisible)) updateFooter();
     }
 
     function buildRow({
@@ -1013,7 +1005,7 @@ function createManagedPickerModal(cfg) {
                 if (checked) selectedSet.add(box.value);
                 else selectedSet.delete(box.value);
             });
-            updateFooter(chks.map((c) => c.value));
+            updateFooter();
         });
 
         const renameBtn = row.querySelector(".sim-rename-btn");
@@ -1067,17 +1059,6 @@ function createManagedPickerModal(cfg) {
         close();
     }
 
-    function toggleSelectAll() {
-        const chks = getCheckboxes();
-        if (chks.length === 0) return;
-        const names = chks.map((c) => c.value);
-        const allSelected = names.every((n) => selectedSet.has(n));
-
-        names.forEach((n) => (allSelected ? selectedSet.delete(n) : selectedSet.add(n)));
-        chks.forEach((c) => { c.checked = selectedSet.has(c.value); });
-        updateFooter(names);
-    }
-
     function deleteSelected() {
         const targets = Array.from(selectedSet);
         if (targets.length === 0) return;
@@ -1095,7 +1076,6 @@ function createManagedPickerModal(cfg) {
         close,
         render,
         selectSingle,
-        toggleSelectAll,
         deleteSelected,
         pruneSelection(validLookup) {
             for (const item of Array.from(selectedSet)) {

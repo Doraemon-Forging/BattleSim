@@ -646,7 +646,6 @@
         footerId: "war_clan_picker_footer",
         countId: "war_clan_sel_count",
         selectBtnId: "war_clan_btn_select",
-        selectAllBtnId: "war_clan_btn_select_all",
         defaultTarget: "clan1",
         defaultSort: "power_desc",
         getTitleHtml: (clanKey) => {
@@ -802,7 +801,6 @@
     window.openWarClanPicker = (clanKey) => warClanPicker.open(clanKey);
     window.closeWarClanPicker = () => warClanPicker.close();
     window.selectCheckedWarClan = () => warClanPicker.selectSingle();
-    window.toggleSelectAllWarClans = () => warClanPicker.toggleSelectAll();
     window.deleteSelectedWarClans = () => warClanPicker.deleteSelected();
     window.renderWarClanPickerList = () => warClanPicker.render();
 

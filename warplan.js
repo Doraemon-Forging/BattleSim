@@ -215,148 +215,74 @@
      *   (or >= minWR when minWR is raised to 99% or 100%)
      */
     function buildPrunedWinRateMatrixAsync(clan1Roster, clan2Roster, profiles, minWR, onProgress, onComplete) {
-        const { WAR_PVP_MULT, pairWinRateCache, getState, simulateWinRate } = getBridge();
-        const warState = getState();
-        const effectiveMinWR = Math.max(15, Math.min(100, Number(minWR) || DEFAULT_MIN_WIN_RATE));
-        const isDownStopWR = (wr) => (effectiveMinWR > 98 ? wr >= effectiveMinWR : wr > 98);
+    const { WAR_PVP_MULT, pairWinRateCache, getState, simulateWinRate } = getBridge();
+    const warState = getState();
 
-        const attMap = buildPowerOrderMapping(clan1Roster);
-        const defMap = buildPowerOrderMapping(clan2Roster);
-        const attByPower = attMap.byPower;
-        const defByPower = defMap.byPower;
+    const attMap = buildPowerOrderMapping(clan1Roster);
+    const defMap = buildPowerOrderMapping(clan2Roster);
+    const attByPower = attMap.byPower;
+    const defByPower = defMap.byPower;
 
-        const M = attByPower.length;
-        const N = defByPower.length;
-        const generation = ++battlePlanState.computeGeneration;
+    const M = attByPower.length;
+    const N = defByPower.length;
+    const generation = ++battlePlanState.computeGeneration;
 
-        const matrix = Array.from({ length: M }, () => new Array(N).fill(null));
-        const downCutoff = new Int32Array(M).fill(-1);
+    const matrix = Array.from({ length: M }, () => new Array(N).fill(null));
+    const downCutoff = new Int32Array(M).fill(-1);
 
-        let simulatedCount = 0;
-        let cachedHitCount = 0;
-        let simsThisSlice = 0;
-        let i = 0;
+    let simulatedCount = 0;
+    let cachedHitCount = 0;
+    let i = 0;
+    let j = 0;
 
-        let phase = "init";
-        let startJ = 0;
-        let curJ = 0;
-        let upLowStreak = 0;
-        let downHighStreak = 0;
+    function stepBatch() {
+        if (generation !== battlePlanState.computeGeneration) return;
 
-        const evalPairWR = (pi, pj) => {
-            const aName = attByPower[pi].name;
-            const dName = defByPower[pj].name;
+        const sliceStart = performance.now();
+        while (i < M && performance.now() - sliceStart < 12) {
+            const aName = attByPower[i].name;
+            const dName = defByPower[j].name;
             const key = `${aName}|${dName}|${WAR_PVP_MULT}|${warState.simCount}`;
+
             if (pairWinRateCache.has(key)) {
+                matrix[i][j] = pairWinRateCache.get(key);
                 cachedHitCount++;
-                return pairWinRateCache.get(key);
-            }
-            const wr = simulateWinRate(profiles[aName], profiles[dName], WAR_PVP_MULT, warState.simCount);
-            pairWinRateCache.set(key, wr);
-            simulatedCount++;
-            simsThisSlice++;
-            return wr;
-        };
-
-        const startDownOrNext = () => {
-            if (startJ < N - 1) {
-                curJ = startJ + 1;
-                phase = "down";
             } else {
-                phase = "next";
-            }
-        };
-
-        function stepBatch() {
-            if (generation !== battlePlanState.computeGeneration) return;
-
-            const BATCH_BUDGET = 16;
-            simsThisSlice = 0;
-
-            while (i < M && simsThisSlice < BATCH_BUDGET) {
-                if (phase === "init") {
-                    startJ = N === 1
-                        ? 0
-                        : Math.min(N - 1, Math.max(0, Math.round((i / Math.max(1, M - 1)) * (N - 1))));
-
-                    const wr = evalPairWR(i, startJ);
-                    matrix[i][startJ] = wr;
-
-                    upLowStreak = wr < 15 ? 1 : 0;
-                    downHighStreak = isDownStopWR(wr) ? 1 : 0;
-
-                    if (startJ > 0) {
-                        curJ = startJ - 1;
-                        phase = "up";
-                    } else {
-                        startDownOrNext();
-                    }
-                } else if (phase === "up") {
-                    if (curJ < 0) {
-                        startDownOrNext();
-                    } else {
-                        const wr = evalPairWR(i, curJ);
-                        matrix[i][curJ] = wr;
-
-                        if (wr < 15) {
-                            upLowStreak++;
-                            if (upLowStreak >= 2) {
-                                startDownOrNext();
-                            } else {
-                                curJ--;
-                            }
-                        } else {
-                            upLowStreak = 0;
-                            curJ--;
-                        }
-                    }
-                } else if (phase === "down") {
-                    if (curJ >= N) {
-                        phase = "next";
-                    } else {
-                        const wr = evalPairWR(i, curJ);
-                        matrix[i][curJ] = wr;
-
-                        if (isDownStopWR(wr)) {
-                            downHighStreak++;
-                            if (downHighStreak >= 2) {
-                                downCutoff[i] = curJ;
-                                phase = "next";
-                            } else {
-                                curJ++;
-                            }
-                        } else {
-                            downHighStreak = 0;
-                            curJ++;
-                        }
-                    }
-                } else if (phase === "next") {
-                    i++;
-                    phase = "init";
-                }
+                const wr = simulateWinRate(profiles[aName], profiles[dName], WAR_PVP_MULT, warState.simCount);
+                pairWinRateCache.set(key, wr);
+                matrix[i][j] = wr;
+                simulatedCount++;
             }
 
-            if (typeof onProgress === "function") {
-                onProgress(Math.min(100, Math.round((i / Math.max(1, M)) * 100)), simulatedCount, cachedHitCount);
-            }
-
-            if (i < M) {
-                setTimeout(stepBatch, 0);
-            } else {
-                onComplete({
-                    matrix,
-                    downCutoff,
-                    attIdxToPowerIdx: attMap.idxToPowerIdx,
-                    defIdxToPowerIdx: defMap.idxToPowerIdx,
-                    simulatedCount,
-                    cachedHitCount,
-                    totalPossiblePairs: M * N
-                });
+            j++;
+            if (j >= N) {
+                j = 0;
+                i++;
             }
         }
 
-        stepBatch();
+        if (typeof onProgress === "function") {
+            const done = i * N + j;
+            onProgress(Math.min(100, Math.round((done / Math.max(1, M * N)) * 100)), simulatedCount, cachedHitCount);
+        }
+
+        if (i < M) {
+            setTimeout(stepBatch, 0);
+        } else {
+            onComplete({
+                matrix,
+                downCutoff,
+                attIdxToPowerIdx: attMap.idxToPowerIdx,
+                defIdxToPowerIdx: defMap.idxToPowerIdx,
+                simulatedCount,
+                cachedHitCount,
+                totalPossiblePairs: M * N
+            });
+        }
     }
+
+    stepBatch();
+}
 
     // ==========================================
     // 3. MULTI-WAVE ASSIGNMENT SOLVER
