@@ -560,6 +560,14 @@ function resetSimulatorFieldsToDefault(t) {
 }
 
 function createNewSimulatorProfile(p) {
+    const sideLabel = p === 'p' ? 'Player 1' : 'Player 2';
+    const activeName = _simActiveProfile[p];
+    const msg = activeName
+        ? `Create a new profile for ${sideLabel}?\n\nAny unsaved changes to "${activeName}" will be lost.`
+        : `Create a new profile for ${sideLabel}?\n\nAll current fields will be cleared.`;
+
+    if (!confirm(msg)) return;
+
     _simActiveProfile[p] = null;
     localStorage.removeItem(`duelSim_last_${p}`);
     resetSimulatorFieldsToDefault(p);
