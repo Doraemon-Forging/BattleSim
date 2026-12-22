@@ -24,17 +24,17 @@ const UI_ICONS = {
 
 // [key, label, simDefault, customSimOnInput]
 const STAT_FIELD_DEFS = [
+    ["dmg_pct", "Damage %", ""],
+    ["type_pct", "Melee/Ranged %", ""],
+    ["hp_pct", "Health %", ""],
+    ["cdr", "Cooldown Reduction", "", p => `applyCooldownsToInputs('${p}'); handleSimulatorInput('${p}')`],
     ["crit", "Crit Chance", "50"],
     ["crit_dmg", "Crit Damage", "300"],
     ["block", "Block Chance", ""],
     ["regen", "Regen", ""],
     ["life", "Lifesteal", "40"],
     ["double_chance", "Double Chance", "100"],
-    ["dmg_pct", "Damage %", ""],
-    ["type_pct", "Melee/Ranged %", ""],
     ["atk_spd", "Attack Speed", "100", () => "updateAttackTimings()"],
-    ["cdr", "Cooldown Reduction", "", p => `applyCooldownsToInputs('${p}'); handleSimulatorInput('${p}')`],
-    ["hp_pct", "Health %", ""],
     ["reflect", "Reflect Chance", ""],
     ["crit_red", "Crit Dmg Reduction", ""],
     ["fifth_dmg", "5th Hit Dmg", ""],
@@ -928,26 +928,26 @@ function createManagedPickerModal(cfg) {
     const getCheckboxes = () => Array.from(document.querySelectorAll(`#${cfg.listId} .sim-select-checkbox`));
 
     function updateFooter() {
-    const footer = getEl(cfg.footerId);
-    const countEl = getEl(cfg.countId);
-    const selBtn = getEl(cfg.selectBtnId);
-    if (!footer || !countEl) return;
+        const footer = getEl(cfg.footerId);
+        const countEl = getEl(cfg.countId);
+        const selBtn = getEl(cfg.selectBtnId);
+        if (!footer || !countEl) return;
 
-    const count = selectedSet.size;
-    if (count === 0) {
-        footer.style.display = "none";
-        if (selBtn) selBtn.style.display = "none";
-        return;
+        const count = selectedSet.size;
+        if (count === 0) {
+            footer.style.display = "none";
+            if (selBtn) selBtn.style.display = "none";
+            return;
+        }
+
+        footer.style.display = "flex";
+        countEl.textContent = `${count} Selected`;
+
+        if (selBtn) {
+            selBtn.style.display = count === 1 ? "inline-flex" : "none";
+            if (cfg.getSelectBtnClass) selBtn.className = cfg.getSelectBtnClass(target);
+        }
     }
-
-    footer.style.display = "flex";
-    countEl.textContent = `${count} Selected`;
-
-    if (selBtn) {
-        selBtn.style.display = count === 1 ? "inline-flex" : "none";
-        if (cfg.getSelectBtnClass) selBtn.className = cfg.getSelectBtnClass(target);
-    }
-}
 
     function render() {
         const listEl = getEl(cfg.listId);

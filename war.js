@@ -81,8 +81,10 @@
 
     function buildHeadlessFighter(prof, oppWIdNum, pvpMult, fallbackName) {
         const m = parseNum(pvpMult ?? prof.hp_mult ?? 100);
-        const fDmg = parseNum(prof.dmg) * (1 + parseNum(prof.war_dmg) / 100);
-        const finalHp = parseNum(prof.hp) * (1 + parseNum(prof.war_hp) / 100);
+        const warDmgMult = 1 + parseNum(prof.war_dmg) / 100;
+        const warHpMult = 1 + parseNum(prof.war_hp) / 100;
+        const fDmg = parseNum(prof.dmg) * warDmgMult;
+        const finalHp = parseNum(prof.hp) * warHpMult;
         const fH = Math.floor(finalHp * (m / 100));
 
         const wIdStr = prof.weapon || "quantum_sword";
@@ -99,8 +101,8 @@
             sk[id] = meta.type === "buff"
                 ? {
                     active,
-                    hpBonus: meta.hasHp ? parseNum(prof[`${id}_hp`]) : 0,
-                    dmgBonus: meta.hasDmg ? parseNum(prof[`${id}_dmg`]) : 0,
+                    hpBonus: meta.hasHp ? parseNum(prof[`${id}_hp`]) * warHpMult : 0,
+                    dmgBonus: meta.hasDmg ? parseNum(prof[`${id}_dmg`]) * warDmgMult : 0,
                     cd,
                     isBuffed: false,
                     isDmgActive: false,
@@ -108,7 +110,7 @@
                     dmgOn: 99999,
                     nextOff: 99999
                 }
-                : { active, dmg: parseNum(prof[`${id}_dmg`]), cd, nextCast: 4.0 };
+                : { active, dmg: parseNum(prof[`${id}_dmg`]) * warDmgMult, cd, nextCast: 4.0 };
         }
 
         return {

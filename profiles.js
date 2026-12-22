@@ -715,11 +715,18 @@ function calculateManagerSummary(rawD) {
 
     const r = { bDPS, rawBDPS, fthDPS, fthD, aps, sI, dI, aH, aI, aDM, cM, nCC, dC, cdr, sk: {}, hl: {}, tSD: 0, tBD: 0, tSH: 0, tH: 0, tD: 0, d };
 
+    const wDmg = parseFormattedNumber(d.war_dmg !== undefined ? d.war_dmg : d.p_war_dmg) || 0;
+    const wHp = parseFormattedNumber(d.war_hp !== undefined ? d.war_hp : d.p_war_hp) || 0;
+    const warDmgMult = 1 + (wDmg / 100);
+    const warHpMult = 1 + (wHp / 100);
+
     [s1, s2, s3].forEach(id => {
         if (!id || id === 'none') return;
 
-        const dB = parseFormattedNumber(d[id + '_dmg'] !== undefined ? d[id + '_dmg'] : d['p_' + id + '_dmg']);
-        const hB = parseFormattedNumber(d[id + '_hp'] !== undefined ? d[id + '_hp'] : d['p_' + id + '_hp']);
+        const rawDB = parseFormattedNumber(d[id + '_dmg'] !== undefined ? d[id + '_dmg'] : d['p_' + id + '_dmg']) || 0;
+        const rawHB = parseFormattedNumber(d[id + '_hp'] !== undefined ? d[id + '_hp'] : d['p_' + id + '_hp']) || 0;
+        const dB = rawDB * warDmgMult;
+        const hB = rawHB * warHpMult;
         const cd = getReducedSkillCd(id, cdr, false);
         let sD = 0, dr = 8.1;
 
@@ -751,8 +758,7 @@ function calculateManagerSummary(rawD) {
     r.tD = bDPS + r.tSD;
 
     const baseHp = parseFormattedNumber(d.hp !== undefined ? d.hp : d.p_hp);
-    const wHp = parseFormattedNumber(d.war_hp !== undefined ? d.war_hp : d.p_war_hp);
-    const pHP = baseHp * (1 + wHp / 100);
+    const pHP = baseHp * warHpMult;
 
     const pRegen = parseFormattedNumber(d.regen !== undefined ? d.regen : d.p_regen);
     const pLife = parseFormattedNumber(d.life !== undefined ? d.life : d.p_life);
@@ -791,13 +797,15 @@ function _buildPlayerFormulaCardHTML(m1, playerName, accentColor) {
     const hpMult = parseFormattedNumber(m1.d.hp_mult || 600);
     const wDmg1 = parseFormattedNumber(m1.d.war_dmg || 0);
     const wHp1 = parseFormattedNumber(m1.d.war_hp || 0);
+    const warDmgMult1 = 1 + wDmg1 / 100;
+    const warHpMult1 = 1 + wHp1 / 100;
     const fCrit = parseFormattedNumber(m1.d.crit);
     const fCritDmg = parseFormattedNumber(m1.d.crit_dmg);
     const fLife = parseFormattedNumber(m1.d.life);
     const fRegen = parseFormattedNumber(m1.d.regen);
 
-    const fDmg1 = mDmg * (1 + wDmg1 / 100);
-    const warHp1 = mHp * (1 + wHp1 / 100);
+    const fDmg1 = mDmg * warDmgMult1;
+    const warHp1 = mHp * warHpMult1;
     const pvpMaxHp = warHp1 * (hpMult / 100);
 
     let hT = `<div class="formula-player-card">`;
@@ -833,23 +841,25 @@ function _buildPlayerFormulaCardHTML(m1, playerName, accentColor) {
     [m1.d.slot1, m1.d.slot2, m1.d.slot3].forEach(rawId => {
         if (!rawId || rawId === 'none') return;
         const id = rawId.replace(/^p_/, '').replace(/^e_/, '');
-        const dB = parseFormattedNumber(m1.d[id + '_dmg']);
+        const rawDB = parseFormattedNumber(m1.d[id + '_dmg']) || 0;
+        const dB = rawDB * warDmgMult1;
         const cd = getReducedSkillCd(id, m1.cdr, false);
         const sN = typeof skillDefinitions !== 'undefined' ? (skillDefinitions.find(s => s.id === id)?.nm || id) : id;
         const sD = m1.sk[id] || 0;
 
         if (sD > 0) {
+            const dBaseLbl = wDmg1 > 0 ? 'Base Dmg × (1 + WarDmg% / 100)' : 'Base Dmg';
             if (['hm', 'infinite_renewal', 'morale', 'buff', 'berserk'].includes(id)) {
                 const dr = ['morale', 'buff'].includes(id) ? 10.1 : 8.1;
-                sFH += _bT(`${sN} DPS`, `(Duration / Avg Int) × Avg Hits × Avg Crit Mult × Base Dmg ÷ (Duration + CD)`, `(${dr}s / ${m1.aI.toFixed(2)}s) × ${m1.aH.toFixed(2)} × ${m1.aDM.toFixed(2)} × ${formatShortNumber(dB)} ÷ (${dr}s + ${cd.toFixed(1)}s) = ${_bS(formatShortNumber(Math.round(sD)))}`);
+                sFH += _bT(`${sN} DPS`, `(Duration / Avg Int) × Avg Hits × Avg Crit Mult × ${dBaseLbl} ÷ (Duration + CD)`, `(${dr}s / ${m1.aI.toFixed(2)}s) × ${m1.aH.toFixed(2)} × ${m1.aDM.toFixed(2)} × ${formatShortNumber(dB)} ÷ (${dr}s + ${cd.toFixed(1)}s) = ${_bS(formatShortNumber(Math.round(sD)))}`);
             } else if (id !== 'meat') {
                 if (id === 'stomp' || id === 'death_laser') {
-                    sFH += _bT(`${sN} DPS`, `Base Dmg ÷ CD`, `${formatShortNumber(Math.round(dB))} ÷ ${cd.toFixed(1)}s = ${_bS(formatShortNumber(Math.round(sD)))}`);
+                    sFH += _bT(`${sN} DPS`, `${dBaseLbl} ÷ CD`, `${formatShortNumber(Math.round(dB))} ÷ ${cd.toFixed(1)}s = ${_bS(formatShortNumber(Math.round(sD)))}`);
                 } else {
                     const ht = SKILL_HIT_COUNTS[id] || 1;
                     const iD = id === 'drone';
                     const eDmg = (id === 'arrow_rain') ? (dB / 15) : dB;
-                    const dLbl = id === 'arrow_rain' ? '(Base Dmg / 15)' : 'Base Dmg';
+                    const dLbl = id === 'arrow_rain' ? `(${dBaseLbl} / 15)` : dBaseLbl;
                     sFH += _bT(`${sN} DPS`, `${dLbl} × Hits ÷ ${iD ? '(Duration + CD)' : 'CD'}`, `${formatShortNumber(Math.round(eDmg))} × ${ht} ÷ ${iD ? `(10.1s + ${cd.toFixed(1)}s)` : `${cd.toFixed(1)}s`} = ${_bS(formatShortNumber(Math.round(sD)))}`);
                 }
             }
@@ -884,9 +894,13 @@ function _buildPlayerFormulaCardHTML(m1, playerName, accentColor) {
     for (const [id, v] of Object.entries(m1.hl)) {
         if (SKILL_BUFF_DURATIONS[id] && v > 0) {
             const sN = typeof skillDefinitions !== 'undefined' ? (skillDefinitions.find(s => s.id === id)?.nm || id) : id;
-            const hB = parseFormattedNumber(m1.d[id + '_hp']);
+            const rawHB = parseFormattedNumber(m1.d[id + '_hp']) || 0;
             const cd = getReducedSkillCd(id, m1.cdr, false);
-            hT += _bT(`${sN} Heal`, `HP Bonus ÷ (Duration + CD)`, `${formatShortNumber(hB)} ÷ (${SKILL_BUFF_DURATIONS[id]}s + ${cd.toFixed(1)}s) = ${_bS(formatShortNumber(Math.round(v)))}`);
+            const hFormula = wHp1 > 0 ? 'HP Bonus × (1 + WarHp% / 100) ÷ (Duration + CD)' : 'HP Bonus ÷ (Duration + CD)';
+            const hMath = wHp1 > 0
+                ? `${formatShortNumber(rawHB)} × (1 + ${wHp1}% / 100)`
+                : formatShortNumber(rawHB);
+            hT += _bT(`${sN} Heal`, hFormula, `${hMath} ÷ (${SKILL_BUFF_DURATIONS[id]}s + ${cd.toFixed(1)}s) = ${_bS(formatShortNumber(Math.round(v)))}`);
         }
     }
 

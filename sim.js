@@ -142,9 +142,23 @@ function _readSimFighterInputs(px) {
 function buildFighterState(raw, timings, skills, fallbackName, pvpMultOverride = null) {
     const num = (v) => parseFormattedNumber(v || 0) || 0;
     const m = num(pvpMultOverride ?? raw.hp_mult ?? 100);
-    const fDmg = num(raw.dmg) * (1 + num(raw.war_dmg) / 100);
-    const finalHp = num(raw.hp) * (1 + num(raw.war_hp) / 100);
+    const warDmgMult = 1 + num(raw.war_dmg) / 100;
+    const warHpMult = 1 + num(raw.war_hp) / 100;
+    const fDmg = num(raw.dmg) * warDmgMult;
+    const finalHp = num(raw.hp) * warHpMult;
     const fH = Math.floor(finalHp * (m / 100));
+
+    const scaledSkills = {};
+    if (skills && typeof skills === 'object') {
+        for (const [id, skObj] of Object.entries(skills)) {
+            if (!skObj || typeof skObj !== 'object') continue;
+            const nextSk = { ...skObj };
+            if (nextSk.dmgBonus !== undefined) nextSk.dmgBonus *= warDmgMult;
+            if (nextSk.hpBonus !== undefined) nextSk.hpBonus *= warHpMult;
+            if (nextSk.dmg !== undefined) nextSk.dmg *= warDmgMult;
+            scaledSkills[id] = nextSk;
+        }
+    }
 
     const wIdStr = raw.weapon || 'quantum_sword';
     const wIdNum = weaponIds[wIdStr] !== undefined ? weaponIds[wIdStr] : 12;
@@ -171,7 +185,7 @@ function buildFighterState(raw, timings, skills, fallbackName, pvpMultOverride =
         hitCount: 0,
         ls: num(raw.life) / 100,
         rg: num(raw.regen) / 100,
-        sk: skills || {},
+        sk: scaledSkills,
         pH: [],
         msBonus: num(raw.ms_bonus),
         rangeBonus: num(raw.range_bonus),

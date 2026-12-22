@@ -986,3 +986,31 @@ function applySkillModalSelection() {
 
     closeSkillModal();
 }
+
+// ==========================================
+// ATTACK SPEED BREAKPOINT TABLE
+// ==========================================
+function calculateAttackSpeedBreakpoint(wK, sP) {
+    if (wK === 'single_atk') {
+        let sD = sP === 0 ? -0.000001 : sP / 100;
+        const sI = Math.ceil(((1.5 / (1 + sD)) + 0.1) * 10) / 10;
+        return Math.round(sI * 10) / 10;
+    }
+    if (!V || weaponIds[wK] === undefined) return 0;
+    return V.cB(weaponIds[wK], sP);
+}
+
+function generateAttackSpeedTable() {
+    let w = document.getElementById('as_weapon_select').value, tb = document.getElementById('as_table_body');
+    tb.innerHTML = '';
+    let cI = calculateAttackSpeedBreakpoint(w, 0), hC = document.querySelector('#view_table thead th:nth-child(2)');
+    if (hC) hC.innerText = w === 'single_atk' ? 'SINGLE ATTACK INTERVAL' : 'DOUBLE ATTACK INTERVAL';
+    tb.insertAdjacentHTML('beforeend', `<tr><td>0.0%</td><td>${cI.toFixed(1)}s</td></tr>`);
+    for (let i = 1; i <= 3200; i++) {
+        let p = i / 10, nI = calculateAttackSpeedBreakpoint(w, p);
+        if (nI < cI) {
+            tb.insertAdjacentHTML('beforeend', `<tr><td>${p.toFixed(1)}%</td><td>${nI.toFixed(1)}s</td></tr>`);
+            cI = nI;
+        }
+    }
+}
